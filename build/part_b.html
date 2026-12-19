@@ -1,0 +1,45 @@
+</section>
+
+<!-- ================= CONNECTIONS ================= -->
+<section class="tab" id="t-conn" data-name="🕸️ Connections">
+  <div class="card">
+    <h2>Connection map</h2>
+    <p class="muted small">Tap a topic to see every link the course draws from it. Try to say the link out loud before you read it. That's the short-answer skill.</p>
+    <svg id="cmap" viewBox="0 0 640 560"></svg>
+  </div>
+  <div class="card" id="cList"><p class="muted">Tap a topic above.</p></div>
+  <div class="card">
+    <h3>🎲 Connection drill</h3>
+    <p class="muted small">You get two topics. Write (or think) one sentence linking them, then reveal the course's link.</p>
+    <div id="drill"></div>
+  </div>
+</section>
+
+<!-- ================= SHORT ANSWER ================= -->
+<section class="tab" id="t-sa" data-name="✍️ Short Answer">
+  <div class="card">
+    <h2>Short-answer practice (connections)</h2>
+    <p class="muted small">Each question is out of 10. Write your answer (it saves on this device), tick the marking points you hit, then compare with the model answer. Aim to name and define the concepts, link them, prove the link, and end with the so-what.</p>
+    <div class="chips" id="saFilter"></div>
+  </div>
+  <div id="saList"></div>
+</section>
+
+<!-- ================= TERMS ================= -->
+<section class="tab" id="t-terms" data-name="📇 Terms">
+  <div class="card">
+    <h2>Key terms</h2>
+    <div class="row"><input type="search" id="tSearch" placeholder="Search terms…" style="flex:1;min-width:200px"><button class="btn ghost" id="tFlashBtn">Flashcards</button></div>
+    <div class="chips" id="tUnits"></div>
+    <div id="tFlash" style="display:none"></div>
+    <div id="tList"></div>
+  </div>
+</section>
+
+<!-- ================= MOCK ================= -->
+<section class="tab" id="t-mock" data-name="📝 Mock Exam">
+  <div class="card" id="mockBox"></div>
+</section>
+
+</main>
+<script>

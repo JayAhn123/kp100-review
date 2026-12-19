@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5c55">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KP100">
+<title>KP100 Exam Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5c55'/%3E%3Ccircle cx='38' cy='14' r='6' fill='%23f3b13b'/%3E%3Cpath d='M18 50 L28 34 L38 40 L46 26' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f7f2e9; --bg2:#efe7d8; --card:#fffdf8; --ink:#1f2a2b; --mute:#5c6667; --line:#e1d7c4;
+  --pri:#0f5c55; --pri2:#147a70; --acc:#e0643c; --gold:#f3b13b;
+  --aff:#e0643c; --phy:#1d8a7a; --cog:#5b5fc7; --beh:#c98a12; --soc:#b2477e; --spi:#6b8e23;
+  --u1:#1d8a7a; --u2:#5b5fc7; --u3:#e0643c;
+  --ok:#1f8a4c; --okbg:#e3f4e9; --bad:#c23b2a; --badbg:#fbe6e2;
+  --shadow:0 1px 2px rgba(40,30,10,.06),0 6px 18px rgba(40,30,10,.06);
+  --r:14px;
+}
+html.dark{
+  --bg:#11181a; --bg2:#172124; --card:#1a2629; --ink:#e7ecea; --mute:#9aa8a6; --line:#2b3a3d;
+  --pri:#4fc1b0; --pri2:#6fd6c6; --acc:#ff8a62; --gold:#f5c55f;
+  --aff:#ff8a62; --phy:#4fc1b0; --cog:#9a9dff; --beh:#f0b43e; --soc:#e07ab0; --spi:#a6cc55;
+  --u1:#4fc1b0; --u2:#9a9dff; --u3:#ff8a62;
+  --ok:#5fd08e; --okbg:#173a28; --bad:#ff7f6e; --badbg:#3d1f1b;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.2;margin:0 0 .5em}
+h2{font-size:1.6rem;font-weight:800}
+h3{font-size:1.2rem;font-weight:700;color:var(--pri)}
+h4{font-size:1.02rem;font-weight:700;margin-top:1em}
+a{color:var(--pri)}
+b,strong{font-weight:700}
+/* header */
+#hdr{position:sticky;top:0;z-index:50;background:var(--pri);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+html.dark #hdr{background:#0b3d39}
+.hrow{display:flex;align-items:center;gap:12px;padding:10px 16px 4px;max-width:1100px;margin:0 auto}
+.logo{font-family:"Bricolage Grotesque";font-weight:800;font-size:1.25rem;letter-spacing:-.01em;white-space:nowrap}
+.logo span{color:var(--gold)}
+.hsub{font-size:.85rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hsp{flex:1}
+.ibtn{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:.9rem;cursor:pointer}
+#tabs{display:flex;gap:4px;overflow-x:auto;padding:6px 12px 8px;max-width:1100px;margin:0 auto;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex:0 0 auto;background:transparent;border:0;color:#e3f1ee;font:600 .93rem "Atkinson Hyperlegible";padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+#tabs button.on{background:#fff;color:var(--pri)}
+html.dark #tabs button.on{background:var(--pri);color:#0b2320}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 80px}
+section.tab{display:none} section.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:0 0 16px;box-shadow:var(--shadow)}
+.card>h3:first-child{margin-top:0}
+.muted{color:var(--mute)} .small{font-size:.88rem}
+ul,ol{padding-left:1.3em;margin:.3em 0 .6em} li{margin:.18em 0}
+li>ul{margin:.1em 0 .2em}
+.quote{border-left:4px solid var(--gold);background:var(--bg2);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0;font-style:italic}
+.conn{border:1.5px dashed var(--pri2);background:color-mix(in srgb,var(--pri) 7%,transparent);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.95rem}
+.conn::before{content:"🔗 Connect it  ";font-weight:700;font-style:normal;color:var(--pri)}
+.tip{border-radius:12px;padding:10px 14px;margin:12px 0;background:color-mix(in srgb,var(--gold) 18%,transparent);font-size:.95rem}
+.tip::before{content:"⚠️ Exam tip  ";font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.tile h4{margin:0 0 .3em}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;color:#fff;vertical-align:middle}
+.t-aff{background:var(--aff)} .t-phy{background:var(--phy)} .t-cog{background:var(--cog)} .t-beh{background:var(--beh)} .t-soc{background:var(--soc)} .t-spi{background:var(--spi)}
+html.dark .tag{color:#111}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--bg2);font-family:"Bricolage Grotesque";font-weight:700}
+.tw{overflow-x:auto}
+.pagehead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pagehead .pill{font-size:.8rem;font-weight:700;color:#fff;padding:3px 10px;border-radius:999px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.toc a{font-size:.85rem;text-decoration:none;border:1px solid var(--line);background:var(--card);padding:4px 10px;border-radius:999px;color:var(--ink)}
+/* figures */
+figure.fig{margin:14px 0;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+figure.fig svg{width:100%;height:auto;display:block}
+figure.fig figcaption{font-size:.85rem;color:var(--mute);margin-top:6px;text-align:center}
+svg text{font-family:"Atkinson Hyperlegible",sans-serif;fill:var(--ink)}
+svg .h{font-family:"Bricolage Grotesque";font-weight:700}
+svg .w{fill:#fff} html.dark svg .w{fill:#10201f}
+svg .m{fill:var(--mute)}
+svg .ln{stroke:var(--mute);fill:none;stroke-width:2}
+svg .lnp{stroke:var(--pri);fill:none;stroke-width:2.5}
+svg .bx{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+svg .f-aff{fill:var(--aff)} svg .f-phy{fill:var(--phy)} svg .f-cog{fill:var(--cog)} svg .f-beh{fill:var(--beh)} svg .f-soc{fill:var(--soc)} svg .f-spi{fill:var(--spi)}
+svg .f-pri{fill:var(--pri)} svg .f-acc{fill:var(--acc)} svg .f-gold{fill:var(--gold)} svg .f-bg2{fill:var(--bg2)} svg .f-line{fill:var(--line)} svg .f-mute{fill:var(--mute)}
+svg .s-aff{stroke:var(--aff)} svg .s-phy{stroke:var(--phy)} svg .s-cog{stroke:var(--cog)} svg .s-pri{stroke:var(--pri)} svg .s-acc{stroke:var(--acc)}
+/* buttons, chips */
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--pri);color:#fff;font:700 .95rem "Atkinson Hyperlegible";padding:10px 16px;border-radius:11px;cursor:pointer}
+html.dark .btn{color:#0b2320}
+.btn.ghost{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.btn.acc{background:var(--acc)}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 .88rem "Atkinson Hyperlegible";padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip.on{border-color:var(--pri);background:var(--pri);color:#fff}
+html.dark .chip.on{color:#0b2320}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=search],input[type=text],textarea,select{font:16px "Atkinson Hyperlegible";color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+/* quiz */
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.82rem;color:var(--mute);margin-bottom:8px}
+.qmeta .u{font-weight:700;color:#fff;padding:1px 8px;border-radius:999px}
+.retest{background:var(--gold);color:#3a2a00;font-weight:700;padding:1px 8px;border-radius:999px}
+.qtext{font-size:1.12rem;font-weight:700;margin:4px 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px/1.4 "Atkinson Hyperlegible";padding:11px 14px;border-radius:11px;cursor:pointer;display:flex;gap:10px}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt .k{font-weight:700;color:var(--mute);min-width:1.2em}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.why{font-size:.88rem;color:var(--mute);margin-top:4px;display:block}
+.opt.right .why,.opt.wrong .why{color:var(--ink)}
+.verdict{font-weight:800;font-family:"Bricolage Grotesque";font-size:1.15rem;margin:12px 0 4px}
+.verdict.ok{color:var(--ok)} .verdict.no{color:var(--bad)}
+.bar{height:10px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--pri);border-radius:99px;transition:width .4s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.stat b{font-size:1.3rem;font-family:"Bricolage Grotesque"}
+/* flashcards */
+.flash{min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.2rem;cursor:pointer;user-select:none}
+.term-row{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.term-row b{color:var(--pri)}
+/* connections map */
+#cmap{width:100%;max-width:640px;display:block;margin:0 auto}
+#cmap .node{cursor:pointer}
+#cmap .node circle{stroke:var(--card);stroke-width:3}
+#cmap .node text{font-size:12.5px;font-weight:700;pointer-events:none}
+#cmap line{stroke:var(--line);stroke-width:1.6;transition:all .2s}
+#cmap line.hi{stroke:var(--acc);stroke-width:3.2}
+#cmap .node.dim{opacity:.35}
+.clink{border-left:4px solid var(--acc);padding:8px 12px;margin:8px 0;background:var(--bg);border-radius:0 10px 10px 0}
+.clink b{color:var(--acc)}
+/* SA */
+details{border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:8px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:700}
+.pts label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.pts input{margin-top:5px;width:18px;height:18px;flex:0 0 auto}
+.model{white-space:normal}
+.score-big{font-family:"Bricolage Grotesque";font-weight:800;font-size:2.4rem;color:var(--pri)}
+.kbd{font-family:ui-monospace,monospace;font-size:.85em;background:var(--bg2);padding:1px 6px;border-radius:6px}
+.mark{background:color-mix(in srgb,var(--gold) 45%,transparent);border-radius:3px;padding:0 2px}
+@media (max-width:600px){
+  body{font-size:16px}
+  .hsub{display:none}
+  main{padding:12px 10px 70px}
+  .card{padding:14px 14px}
+  h2{font-size:1.35rem}
+  .term-row{grid-template-columns:1fr;gap:2px}
+}
+@media print{#hdr{position:static} section.tab{display:block!important} .noprint{display:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="hrow">
+    <div class="logo">KP100 <span>Review</span></div>
+    <div class="hsub">Physical Literacy · Notes 1–3 · 30 MCQ + 30 short answer</div>
+    <div class="hsp"></div>
+    <button class="ibtn" id="darkBtn" title="Dark mode">🌙</button>
+  </div>
+  <nav id="tabs"></nav>
+</header>
+<main>
+
+<!-- ================= GUIDE ================= -->
+<section class="tab" id="t-guide" data-name="🧭 Exam Guide">
+  <div class="card">
+    <h2>How this exam works</h2>
+    <div class="grid2">
+      <div class="tile"><h4>🅰️ Multiple choice · 30 marks</h4>Definitions, who/what/when, stats from the report cards, and applying ideas to a situation (“A teacher does X. Which tenet is that?”). Every Notes file is fair game.</div>
+      <div class="tile"><h4>✍️ Short answer · 30 marks</h4><b>Making connections across the course.</b> A good answer pulls ideas from at least two different notes and explains <i>why</i> they link. Listing facts on their own won't score well.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>The course in one picture</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 760 300" role="img" aria-label="Course map">
+        <rect x="10" y="20" width="230" height="260" rx="16" class="f-phy" opacity=".13"/>
+        <rect x="265" y="20" width="230" height="260" rx="16" class="f-cog" opacity=".13"/>
+        <rect x="520" y="20" width="230" height="260" rx="16" class="f-aff" opacity=".13"/>
+        <text x="125" y="50" text-anchor="middle" class="h" font-size="17">Notes 1 · WHAT PL is</text>
+        <text x="380" y="50" text-anchor="middle" class="h" font-size="17">Notes 2 · MEASURE &amp; BUILD it</text>
+        <text x="635" y="50" text-anchor="middle" class="h" font-size="17">Notes 3 · PL for EVERYONE</text>
+        <g font-size="13.5">
+          <text x="30" y="84">• Whitehead's definition (2001)</text>
+          <text x="30" y="108">• Key features &amp; national views</text>
+          <text x="30" y="132">• 3 tenets: monism, existentialism,</text>
+          <text x="42" y="150">phenomenology</text>
+          <text x="30" y="174">• 8 attributes</text>
+          <text x="30" y="198">• Elements: physical competence,</text>
+          <text x="42" y="216">motivation, confidence, K&amp;U</text>
+          <text x="30" y="240">• STEP framework</text>
+          <text x="30" y="264">• Hall of Shame</text>
+          <text x="285" y="84">• Defining PA (traditional/holistic)</text>
+          <text x="285" y="108">• Almond's 3 levels</text>
+          <text x="285" y="132">• 24-hr guidelines + report cards</text>
+          <text x="285" y="156">• Intersectionality</text>
+          <text x="285" y="180">• Assessment vs charting, tools</text>
+          <text x="297" y="198">(IPLA, PLAS, CAPL-2, PLAY)</text>
+          <text x="285" y="222">• LTD 3.0 · pre-stages</text>
+          <text x="285" y="246">• PL program research</text>
+          <text x="285" y="270">• Play, risky play, NWOW</text>
+          <text x="540" y="84">• Disability (WHO, ICF)</text>
+          <text x="540" y="108">• 3 pillars of inclusion</text>
+          <text x="540" y="132">• Para/Deaf/Special Olympics</text>
+          <text x="540" y="156">• TRC calls #87–91</text>
+          <text x="540" y="180">• Indigenous PL, Greg Henhawk</text>
+          <text x="540" y="204">• NAIG, Arctic Winter Games</text>
+          <text x="540" y="228">• New-to-Canada, CO-PLAY</text>
+          <text x="540" y="252">• Adults, older adults, masters</text>
+          <text x="540" y="276">• Metaphors (iceberg)</text>
+        </g>
+        <path d="M242 150 L262 150" class="lnp" marker-end="url(#ar)"/>
+        <path d="M497 150 L517 150" class="lnp" marker-end="url(#ar)"/>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-pri"/></marker></defs>
+      </svg>
+      <figcaption>Notes 1 is the toolkit. Notes 2 and 3 apply it to measurement, programs and different populations. That's why the short answers ask you to connect them.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card">
+    <h3>How to write a “making connections” answer</h3>
+    <p>Use this five-step chain for every short answer. Each step is roughly a mark.</p>
+    <div class="grid3">
+      <div class="tile"><h4>1 · Name</h4>Name the two (or more) course concepts you're connecting. Use the exact course terms.</div>
+      <div class="tile"><h4>2 · Define</h4>Define each one briefly, the way the notes do (quote the PL definition if it's relevant).</div>
+      <div class="tile"><h4>3 · Link</h4>Explain <b>why</b> they connect: “this reflects…”, “because…”, “which is why…”.</div>
+      <div class="tile"><h4>4 · Prove</h4>Give evidence: a stat, a program (Sharing Dance, CAI, PLUS, CO-PLAY, NWOW) or a tool (IPLA, CAPL-2).</div>
+      <div class="tile"><h4>5 · So what</h4>What should a practitioner do? Use STEP, the 3 pillars, or charting rather than assessing.</div>
+    </div>
+    <div class="quote" style="font-style:normal"><b>Mini example:</b> “Phenomenology says each person experiences the world from a unique perspective <i>(define)</i>. That is why Whitehead prefers <b>charting</b> with <b>ipsative</b> referencing over norm-referenced testing <i>(link)</i>. The IPLA matrix lets people pick their own 12 best-fit descriptors and compare themselves only to their past selves <i>(prove)</i>. So a practitioner should celebrate individual progress, not rank learners <i>(so what)</i>.”</div>
+  </div>
+
+  <div class="card">
+    <h3>Tonight's plan</h3>
+    <ol>
+      <li><b>Notes 1–3 tabs</b> (about 60 min): skim, and read every 🔗 box. Those boxes are your short-answer ammo.</li>
+      <li><b>🔁 Learn</b> (about 60 min): run the chain per notes file. A question you miss comes back 2–3 questions later with <i>different wording</i>.</li>
+      <li><b>🕸️ Connections</b> (about 20 min): tap each topic on the map and say the link out loud before you read it.</li>
+      <li><b>✍️ Short answer</b> (about 45 min): write 3 answers, then self-mark them with the checklist.</li>
+      <li><b>📝 Mock exam</b>: 30 MCQ + 3 short answers, out of 60.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Most-testable facts (quick hits)</h3>
+    <div class="grid2 small">
+      <div><ul>
+        <li><b>Margaret Whitehead, 2001</b>. Earlier use: 1880s USA.</li>
+        <li>Definition: <b>motivation, confidence, physical competence, knowledge &amp; understanding</b> → value and take responsibility for PA <b>for life</b>.</li>
+        <li>Canada: affective · physical · cognitive · <b>behavioural</b>. Australia adds <b>social</b>. NZ adds <b>spiritual</b> (Māori).</li>
+        <li><b>Monism</b> = whole being · <b>Existentialism</b> = we create ourselves through interaction / affordances · <b>Phenomenology</b> = unique perspective.</li>
+        <li>Skill themes = <b>verbs</b>. Movement concepts = <b>adverbs</b> (space, effort, relationships).</li>
+        <li>STEP = <b>S</b>pace, <b>T</b>ask, <b>E</b>quipment, <b>P</b>eople.</li>
+        <li>Norm vs criterion vs <b>ipsative</b> (you vs your past self).</li>
+      </ul></div>
+      <div><ul>
+        <li>Children &amp; youth: <b>60 min/day MVPA</b>. Adults: <b>150 min/week</b>. Older adults add <b>balance</b>.</li>
+        <li>C&amp;Y overall PA <b>D+</b> (37%). Adults' MVPA <b>C−</b> (46%).</li>
+        <li>CAPL-2: ages <b>8–12</b>. PLAYfun: <b>18</b> tasks. PLAYbasic: <b>5</b>.</li>
+        <li>LTD 3.0 goals: <b>PL, Active for Life, Excellence</b>. Pre-stages: <b>Awareness, First involvement</b>.</li>
+        <li>Programs target physical competence <b>81%</b> but all elements only <b>38.6%</b>.</li>
+        <li>TRC: <b>94</b> calls. Sport = <b>#87–91</b>. NAIG = <b>#88</b>.</li>
+        <li>Iceberg: <b>solid</b> = tenets, <b>liquid</b> = lived variability, <b>gas</b> = background condition.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LEARN ================= -->
+<section class="tab" id="t-learn" data-name="🔁 Learn">
+  <div class="card noprint">
+    <h2>Learn by answering</h2>
+    <p class="muted small">This is an endless chain. A question you get right on the first try counts as mastered. A miss comes back 2–3 questions later as a <b>new version</b> of the same concept, and you need 2 right in a row to master it. Every option gets an explanation. Progress saves on this device.</p>
+    <div class="chips" id="lUnits"></div>
+    <details id="lTopWrap"><summary>Filter by topic <span class="small muted" id="lTopCount"></span></summary><div class="chips" id="lTopics"></div></details>
+  </div>
+  <div class="card" id="lCard"></div>
+  <div class="card noprint">
+    <div id="lProg" class="stats"></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" id="lReset">Reset progress</button></div>
+  </div>
+</section>
+
+<!-- ================= NOTES 1 ================= -->
+<section class="tab" id="t-n1" data-name="📘 Notes 1">
