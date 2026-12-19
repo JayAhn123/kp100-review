@@ -10,10 +10,12 @@ cd "$(dirname "$0")"
   echo '</section><section class="tab" id="t-n3" data-name="📙 Notes 3">'
   cat notes3.html
   cat part_b.html
-  echo 'var MC=[],TERMS=[],SA=[],CONN=[];'
+  echo 'var MC=[],TERMS=[],SA=[],SA3=[],CONN=[];'
   cat terms_u12.js mc_u3.js
   for f in mc_b.js mc_c.js mc_d.js; do [ -f "$f" ] && cat "$f"; done
-  cat sa.js app.js
+  cat sa.js
+  for f in sa3_a.js sa3_b.js; do [ -f "$f" ] && cat "$f"; done
+  cat app.js
   echo '</script></body></html>'
 } > ../index.html
 echo "built $(wc -c < ../index.html) bytes"

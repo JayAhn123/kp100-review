@@ -249,12 +249,18 @@ function drill() {
 }
 
 /* ================= SHORT ANSWER ================= */
-let saSel = '';
+let saSel = '', saMode = SA3.length ? 'short' : 'long';
+const findSA = id => SA3.find(s => s.id === id) || SA.find(s => s.id === id);
 function saRender() {
-  const used = [...new Set(SA.flatMap(s => s.nodes || []))].filter(k => NODES[k]);
-  $('#saFilter').innerHTML = `<button class="chip ${saSel ? '' : 'on'}" data-k="">All ${SA.length}</button>` + used.map(k => `<button class="chip ${saSel === k ? 'on' : ''}" data-k="${k}">${esc(NODES[k][0])}</button>`).join('');
+  const src = saMode === 'short' ? SA3 : SA;
+  $('#saMode').innerHTML = (SA3.length ? `<button class="chip ${saMode === 'short' ? 'on' : ''}" data-m="short">⭐ 3-mark exam style (${SA3.length})</button>` : '') + `<button class="chip ${saMode === 'long' ? 'on' : ''}" data-m="long">Longer connection essays (${SA.length})</button>` + (saMode === 'short' ? `<button class="chip" id="saShuf">🔀 Shuffle</button>` : '');
+  $$('#saMode .chip[data-m]').forEach(b => b.onclick = () => { saMode = b.dataset.m; saSel = ''; saRender(); });
+  const sh = $('#saShuf'); if (sh) sh.onclick = () => { SA3.sort(() => Math.random() - .5); saRender(); };
+  const used = [...new Set(src.flatMap(s => s.nodes || []))].filter(k => NODES[k]);
+  $('#saFilter').innerHTML = `<button class="chip ${saSel ? '' : 'on'}" data-k="">All ${src.length}</button>` + used.map(k => `<button class="chip ${saSel === k ? 'on' : ''}" data-k="${k}">${esc(NODES[k][0])} (${src.filter(s => (s.nodes || []).includes(k)).length})</button>`).join('');
   $$('#saFilter .chip').forEach(b => b.onclick = () => { saSel = b.dataset.k; saRender(); });
-  const list = SA.filter(s => !saSel || (s.nodes || []).includes(saSel));
+  $('#saFiltCount').textContent = saSel ? `(${NODES[saSel][0]})` : '(all)';
+  const list = src.filter(s => !saSel || (s.nodes || []).includes(saSel));
   $('#saList').innerHTML = list.map(s => saCard(s, 'sa')).join('');
   list.forEach(s => saWire(s, 'sa'));
 }
@@ -323,15 +329,15 @@ function mockStart() {
   shuffle(MC).forEach(c => (byT[c.t] = byT[c.t] || []).push(c));
   const tl = shuffle(Object.keys(byT)), mc = [];
   for (let r = 0; mc.length < 30 && r < 50; r++) tl.forEach(t => { const c = byT[t][r]; if (c && mc.length < 30) mc.push({ id: c.id, v: rnd(c.v.length), order: shuffle([0, 1, 2, 3]), pick: null }); });
-  M = { phase: 'exam', v: 2, mc: shuffle(mc), sa: shuffle(SA).slice(0, 3).map(s => s.id), start: Date.now() };
-  SA.forEach(s => { localStorage.removeItem(`kp100-mock-${s.id}`); localStorage.removeItem(`kp100-mockpts-${s.id}`); });
+  M = { phase: "exam", v: 3, mc: shuffle(mc), sa: (SA3.length ? shuffle(SA3).slice(0, 10) : shuffle(SA).slice(0, 3)).map(s => s.id), start: Date.now() };
+  SA.concat(SA3).forEach(s => { localStorage.removeItem(`kp100-mock-${s.id}`); localStorage.removeItem(`kp100-mockpts-${s.id}`); });
   saveM(); renderMock(); window.scrollTo(0, 0);
 }
 function fmtT(ms) { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
 function renderMock() {
   const box = $('#mockBox'); clearInterval(mockTimer);
-  if (M.phase === 'intro' || !M.mc || M.v !== 2) {
-    box.innerHTML = `<h2>Mock exam</h2><p>It mirrors the real exam. <b>Part A:</b> 30 multiple choice from <b>Notes 3</b> (all 12 topics, drawn from the 4 banks, 1 mark each). <b>Part B:</b> 3 connection short answers (10 marks each). Total <b>/60</b>.</p>
+  if (M.phase === 'intro' || !M.mc || M.v !== 3) {
+    box.innerHTML = `<h2>Mock exam</h2><p>It mirrors the real exam. <b>Part A:</b> 30 multiple choice from <b>Notes 3</b> (all 12 topics, drawn from the 4 banks, 1 mark each). <b>Part B:</b> 10 short answers in the exam style (<b>3 marks each</b>: Identify, Identify, Define/Describe). Total <b>/60</b>.</p>
       <p class="small muted">No feedback until you submit. Afterwards, every MCQ shows explanations for all options, and you self-mark Part B with the marking points. Missed MCQs are sent to the 🔁 Learn chain with new wording.</p>
       <button class="btn acc" id="mGo">Start mock exam</button>`;
     $('#mGo').onclick = mockStart; return;
@@ -355,11 +361,11 @@ function renderMock() {
     });
     h += '</div></div>';
   });
-  h += `<h3 style="margin-top:20px">Part B: Short answer (making connections)</h3><div id="mSa"></div>`;
+  h += `<h3 style="margin-top:20px">Part B: Short answer (10 × 3 marks)</h3><div id="mSa"></div>`;
   h += done ? `<div class="row" style="margin-top:14px"><button class="btn acc" id="mNew">New mock exam</button></div>`
     : `<div class="row" style="margin-top:14px"><button class="btn acc" id="mSubmit">Submit exam</button><button class="btn ghost" id="mQuit">Quit</button><span class="small muted" id="mLeft"></span></div>`;
   box.innerHTML = h;
-  const sas = M.sa.map(id => SA.find(s => s.id === id)).filter(Boolean);
+  const sas = M.sa.map(findSA).filter(Boolean);
   $('#mSa').innerHTML = sas.map(s => {
     let html = saCard(s, 'mock');
     if (!done) html = html.replace(/<details>[\s\S]*<\/details>/, '');
@@ -388,7 +394,7 @@ function renderMock() {
 function mockLeft() { const el = $('#mLeft'); if (el) el.textContent = `${M.mc.filter(q => q.pick != null).length}/30 answered`; }
 function mockTotals() {
   if (M.phase !== 'done') return;
-  const sa = M.sa.map(id => SA.find(s => s.id === id)).filter(Boolean).reduce((t, s) => t + saScore(s, load(`kp100-mockpts-${s.id}`, [])), 0);
+  const sa = M.sa.map(findSA).filter(Boolean).reduce((t, s) => t + saScore(s, load(`kp100-mockpts-${s.id}`, [])), 0);
   const mc = M.mc.filter(q => q.pick != null && q.order[q.pick] === 0).length;
   const a = $('#mSaTot'), b = $('#mTot'); if (a) a.textContent = sa; if (b) b.textContent = mc + sa;
 }
