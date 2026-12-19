@@ -84,22 +84,25 @@ function showTab(id, scroll) {
 })();
 
 /* ================= LEARN ================= */
-const LKEY = 'kp100-learn-v1';
-let L = load(LKEY, null) || { st: {}, due: [], n: 0, units: [1, 2, 3], topics: [], cur: null, rr: 0 };
+const BANKS = { A: ['Bank A', 'Core mix', 'var(--u3)'], B: ['Bank B', 'Facts & details', 'var(--cog)'], C: ['Bank C', 'Scenarios', 'var(--phy)'], D: ['Bank D', 'Compare & tricky', 'var(--beh)'] };
+const BK = () => Object.keys(BANKS).filter(b => MC.some(c => c.b === b));
+const bankBadge = b => `<span class="u" style="background:${BANKS[b] ? BANKS[b][2] : 'var(--u3)'}">${BANKS[b] ? BANKS[b][0] : 'Notes 3'}</span>`;
+const LKEY = 'kp100-learn-v2';
+let L = load(LKEY, null) || { st: {}, due: [], n: 0, banks: BK(), topics: [], cur: null, rr: 0 };
+if (!L.banks) L.banks = BK();
 const saveL = () => save(LKEY, L);
-const inPool = id => { const c = MC[id]; return c && L.units.includes(c.u) && (!L.topics.length || L.topics.includes(c.t)); };
+const inPool = id => { const c = MC[id]; return c && L.banks.includes(c.b) && (!L.topics.length || L.topics.includes(c.t)); };
 const poolIds = () => MC.filter(c => inPool(c.id)).map(c => c.id);
 
 function learnChips() {
-  $('#lUnits').innerHTML = [1, 2, 3].map(u => `<button class="chip ${L.units.includes(u) ? 'on' : ''}" data-u="${u}">Notes ${u}</button>`).join('');
-  $$('#lUnits .chip').forEach(b => b.onclick = () => {
-    const u = +b.dataset.u;
-    if (L.units.includes(u)) { if (L.units.length > 1) L.units = L.units.filter(x => x !== u); } else L.units.push(u);
-    L.topics = L.topics.filter(t => MC.some(c => c.t === t && L.units.includes(c.u)));
+  $('#lUnits').innerHTML = BK().map(b => `<button class="chip ${L.banks.includes(b) ? 'on' : ''}" data-b="${b}">${BANKS[b][0]} · ${BANKS[b][1]}</button>`).join('');
+  $$('#lUnits .chip').forEach(btn => btn.onclick = () => {
+    const b = btn.dataset.b;
+    if (L.banks.includes(b)) { if (L.banks.length > 1) L.banks = L.banks.filter(x => x !== b); } else L.banks.push(b);
     if (L.cur && !inPool(L.cur.id)) L.cur = null;
     saveL(); learnChips(); learnRender();
   });
-  const tops = [...new Set(MC.filter(c => L.units.includes(c.u)).map(c => c.t))];
+  const tops = [...new Set(MC.map(c => c.t))];
   $('#lTopics').innerHTML = `<button class="chip ${L.topics.length ? '' : 'on'}" data-t="">All topics</button>` + tops.map(t => `<button class="chip ${L.topics.includes(t) ? 'on' : ''}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
   $$('#lTopics .chip').forEach(b => b.onclick = () => {
     const t = b.dataset.t;
@@ -111,11 +114,13 @@ function learnChips() {
   learnStats();
 }
 function learnStats() {
-  $('#lProg').innerHTML = [1, 2, 3].filter(u => L.units.includes(u)).map(u => {
-    const ids = MC.filter(c => c.u === u).map(c => c.id);
-    const m = ids.filter(i => L.st[i] && L.st[i].m).length, s = ids.filter(i => L.st[i]).length;
-    return `<div class="stat"><div class="small muted">Notes ${u}</div><b>${m}</b><span class="muted"> / ${ids.length} mastered</span><div class="bar" style="margin-top:6px"><i style="width:${100 * m / ids.length}%;background:${UCOL[u]}"></i></div><div class="small muted" style="margin-top:4px">${s} seen · ${L.due.filter(d => MC[d.id].u === u).length} to retest</div></div>`;
-  }).join('');
+  const all = MC.map(c => c.id), mAll = all.filter(i => L.st[i] && L.st[i].m).length;
+  $('#lProg').innerHTML = `<div class="stat" style="grid-column:1/-1"><div class="small muted">All Notes 3 banks</div><b>${mAll}</b><span class="muted"> / ${all.length} concepts mastered · ${MC.reduce((t, c) => t + c.v.length, 0)} question versions</span><div class="bar" style="margin-top:6px"><i style="width:${100 * mAll / all.length}%"></i></div></div>` +
+    BK().map(b => {
+      const ids = MC.filter(c => c.b === b).map(c => c.id);
+      const m = ids.filter(i => L.st[i] && L.st[i].m).length, s = ids.filter(i => L.st[i]).length;
+      return `<div class="stat"><div class="small muted">${BANKS[b][0]} · ${BANKS[b][1]}</div><b>${m}</b><span class="muted"> / ${ids.length}</span><div class="bar" style="margin-top:6px"><i style="width:${100 * m / ids.length}%;background:${BANKS[b][2]}"></i></div><div class="small muted" style="margin-top:4px">${s} seen · ${L.due.filter(d => MC[d.id] && MC[d.id].b === b).length} to retest</div></div>`;
+    }).join('');
 }
 function pickVersion(id) {
   const n = MC[id].v.length, st = L.st[id];
@@ -132,9 +137,9 @@ function learnNext() {
   if (id == null) {
     const unseen = pool.filter(i => !L.st[i]);
     if (unseen.length) {
-      const us = [...new Set(unseen.map(i => MC[i].u))].sort();
+      const us = [...new Set(unseen.map(i => MC[i].t))];
       const u = us[L.rr++ % us.length];
-      const cand = unseen.filter(i => MC[i].u === u);
+      const cand = unseen.filter(i => MC[i].t === u);
       id = cand[rnd(cand.length)];
     }
   }
@@ -156,10 +161,10 @@ function notesOf(ver) { return [ver.e, ...ver.x]; }
 function learnRender() {
   const box = $('#lCard');
   if (!L.cur || !inPool(L.cur.id)) learnNext();
-  if (!L.cur) { box.innerHTML = '<p class="muted">No questions match. Pick a different notes file or topic.</p>'; return; }
+  if (!L.cur) { box.innerHTML = '<p class="muted">No questions match. Pick a different bank or topic.</p>'; return; }
   const c = MC[L.cur.id], ver = c.v[L.cur.v] || c.v[0], O = optsOf(ver), N = notesOf(ver), cur = L.cur;
   const answered = cur.ans != null;
-  let h = `<div class="qmeta"><span class="u" style="background:${UCOL[c.u]}">Notes ${c.u}</span><span>${esc(c.t)}</span>${cur.retest ? '<span class="retest">🔁 retest: new wording</span>' : ''}</div>
+  let h = `<div class="qmeta">${bankBadge(c.b)}<span>${esc(c.t)}</span>${cur.retest ? '<span class="retest">🔁 retest: new wording</span>' : ''}</div>
     <div class="qtext">${esc(ver.q)}</div><div class="opts">`;
   cur.order.forEach((k, i) => {
     let cls = '';
@@ -193,7 +198,7 @@ function learnAnswer(i) {
   saveL(); learnRender(); learnStats();
   const fb = $('#lFb'); if (fb && window.innerWidth < 700) setTimeout(() => fb.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
 }
-$('#lReset').onclick = function () { armTwice(this, 'Tap again to reset', () => { L = { st: {}, due: [], n: 0, units: L.units, topics: L.topics, cur: null, rr: 0 }; saveL(); learnChips(); learnRender(); }); };
+$('#lReset').onclick = function () { armTwice(this, 'Tap again to reset', () => { L = { st: {}, due: [], n: 0, banks: L.banks, topics: L.topics, cur: null, rr: 0 }; saveL(); learnChips(); learnRender(); }); };
 document.addEventListener('keydown', e => {
   if (!$('#t-learn').classList.contains('on') || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if (L.cur && L.cur.ans == null && /^[1-4a-dA-D]$/.test(e.key)) { const i = isNaN(+e.key) ? 'abcd'.indexOf(e.key.toLowerCase()) : +e.key - 1; learnAnswer(i); }
@@ -313,17 +318,20 @@ let M = load(MKEY, { phase: 'intro' });
 const saveM = () => save(MKEY, M);
 let mockTimer = null;
 function mockStart() {
-  const mc = [];
-  [1, 2, 3].forEach(u => shuffle(MC.filter(c => c.u === u)).slice(0, 10).forEach(c => mc.push({ id: c.id, v: rnd(c.v.length), order: shuffle([0, 1, 2, 3]), pick: null })));
-  M = { phase: 'exam', mc: shuffle(mc), sa: shuffle(SA).slice(0, 3).map(s => s.id), start: Date.now() };
+  // 30 Notes 3 questions, dealt round-robin across the 12 topics so every topic shows up
+  const byT = {};
+  shuffle(MC).forEach(c => (byT[c.t] = byT[c.t] || []).push(c));
+  const tl = shuffle(Object.keys(byT)), mc = [];
+  for (let r = 0; mc.length < 30 && r < 50; r++) tl.forEach(t => { const c = byT[t][r]; if (c && mc.length < 30) mc.push({ id: c.id, v: rnd(c.v.length), order: shuffle([0, 1, 2, 3]), pick: null }); });
+  M = { phase: 'exam', v: 2, mc: shuffle(mc), sa: shuffle(SA).slice(0, 3).map(s => s.id), start: Date.now() };
   SA.forEach(s => { localStorage.removeItem(`kp100-mock-${s.id}`); localStorage.removeItem(`kp100-mockpts-${s.id}`); });
   saveM(); renderMock(); window.scrollTo(0, 0);
 }
 function fmtT(ms) { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
 function renderMock() {
   const box = $('#mockBox'); clearInterval(mockTimer);
-  if (M.phase === 'intro' || !M.mc) {
-    box.innerHTML = `<h2>Mock exam</h2><p>It mirrors the real exam. <b>Part A:</b> 30 multiple choice (10 from each notes file, 1 mark each). <b>Part B:</b> 3 connection short answers (10 marks each). Total <b>/60</b>.</p>
+  if (M.phase === 'intro' || !M.mc || M.v !== 2) {
+    box.innerHTML = `<h2>Mock exam</h2><p>It mirrors the real exam. <b>Part A:</b> 30 multiple choice from <b>Notes 3</b> (all 12 topics, drawn from the 4 banks, 1 mark each). <b>Part B:</b> 3 connection short answers (10 marks each). Total <b>/60</b>.</p>
       <p class="small muted">No feedback until you submit. Afterwards, every MCQ shows explanations for all options, and you self-mark Part B with the marking points. Missed MCQs are sent to the 🔁 Learn chain with new wording.</p>
       <button class="btn acc" id="mGo">Start mock exam</button>`;
     $('#mGo').onclick = mockStart; return;
@@ -333,12 +341,12 @@ function renderMock() {
   if (done) {
     const sc = M.mc.filter(q => q.pick != null && q.order[q.pick] === 0).length;
     h += `<div class="stats" style="margin:12px 0"><div class="stat"><div class="small muted">Part A: MCQ</div><b>${sc}</b> / 30</div><div class="stat"><div class="small muted">Part B: self-marked</div><b id="mSaTot">–</b> / 30</div><div class="stat"><div class="small muted">Total</div><span class="score-big" id="mTot">–</span><span class="muted"> / 60</span></div></div>
-      <div class="small muted">By notes file: ${[1, 2, 3].map(u => { const qs = M.mc.filter(q => MC[q.id].u === u); return `N${u} ${qs.filter(q => q.pick != null && q.order[q.pick] === 0).length}/${qs.length}`; }).join(' · ')}</div>`;
+      <div class="small muted">By topic: ${[...new Set(M.mc.map(q => MC[q.id].t))].map(t => { const qs = M.mc.filter(q => MC[q.id].t === t), r = qs.filter(q => q.pick != null && q.order[q.pick] === 0).length; return `<span style="white-space:nowrap;${r < qs.length ? 'color:var(--bad)' : ''}">${esc(t)} ${r}/${qs.length}</span>`; }).join(' · ')}</div>`;
   }
   h += `<h3 style="margin-top:16px">Part A: Multiple choice</h3>`;
   M.mc.forEach((q, n) => {
     const c = MC[q.id], ver = c.v[q.v] || c.v[0], O = optsOf(ver), N = notesOf(ver);
-    h += `<div class="tile" style="margin:10px 0;background:var(--card)"><div class="qmeta"><b>${n + 1}.</b><span class="u" style="background:${UCOL[c.u]}">N${c.u}</span>${done ? `<span>${esc(c.t)}</span>` : ''}</div><div style="font-weight:700;margin-bottom:8px">${esc(ver.q)}</div><div class="opts">`;
+    h += `<div class="tile" style="margin:10px 0;background:var(--card)"><div class="qmeta"><b>${n + 1}.</b>${done ? bankBadge(c.b) : ''}${done ? `<span>${esc(c.t)}</span>` : ''}</div><div style="font-weight:700;margin-bottom:8px">${esc(ver.q)}</div><div class="opts">`;
     q.order.forEach((k, i) => {
       let cls = '';
       if (done) { if (k === 0) cls = 'right'; else if (i === q.pick) cls = 'wrong'; }
