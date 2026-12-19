@@ -150,6 +150,14 @@ summary{cursor:pointer;font-weight:700}
 .score-big{font-family:"Bricolage Grotesque";font-weight:800;font-size:2.4rem;color:var(--pri)}
 .kbd{font-family:ui-monospace,monospace;font-size:.85em;background:var(--bg2);padding:1px 6px;border-radius:6px}
 .mark{background:color-mix(in srgb,var(--gold) 45%,transparent);border-radius:3px;padding:0 2px}
+.swipe{display:none;font-size:.78rem;color:var(--mute);text-align:center;margin-top:6px}
+@media (max-width:700px){
+  figure.fig.wide{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px}
+  figure.fig.wide>svg{min-width:var(--mw)}
+  figure.fig.wide figcaption{position:sticky;left:0;max-width:calc(100vw - 70px)}
+  figure.fig.wide .swipe{display:block;position:sticky;left:0;max-width:calc(100vw - 70px)}
+  .cmapwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
 @media (max-width:600px){
   body{font-size:16px}
   .hsub{display:none}
@@ -1253,7 +1261,8 @@ summary{cursor:pointer;font-weight:700}
   <div class="card">
     <h2>Connection map</h2>
     <p class="muted small">Tap a topic to see every link the course draws from it. Try to say the link out loud before you read it. That's the short-answer skill.</p>
-    <svg id="cmap" viewBox="0 0 640 560"></svg>
+    <div class="chips" id="cChips"></div>
+    <div class="cmapwrap"><svg id="cmap" viewBox="0 0 640 560"></svg></div>
   </div>
   <div class="card" id="cList"><p class="muted">Tap a topic above.</p></div>
   <div class="card">
@@ -3145,6 +3154,19 @@ function showTab(id, scroll) {
   if (w) { let h = ''; for (let x = 18; x < 750; x += 9) for (let y = 26; y < 128; y += 9) h += `<circle cx="${x}" cy="${y}" r="2.6" fill="#e3dccb"/>`; w.innerHTML = h; }
 })();
 
+/* ===== phones: keep wide diagrams readable (min width + sideways swipe) ===== */
+$$('figure.fig > svg').forEach(svg => {
+  const vb = (svg.getAttribute('viewBox') || '').split(/\s+/).map(Number);
+  const w = vb[2] || 0;
+  if (w < 480) return;
+  const fig = svg.parentElement;
+  fig.classList.add('wide');
+  fig.style.setProperty('--mw', Math.round(w * 0.8) + 'px');
+  const hint = document.createElement('div');
+  hint.className = 'swipe'; hint.textContent = '↔ swipe the diagram sideways · pinch to zoom';
+  svg.after(hint);
+});
+
 /* ================= LEARN ================= */
 const BANKS = { A: ['Bank A', 'Core mix', 'var(--u3)'], B: ['Bank B', 'Facts & details', 'var(--cog)'], C: ['Bank C', 'Scenarios', 'var(--phy)'], D: ['Bank D', 'Compare & tricky', 'var(--beh)'] };
 const BK = () => Object.keys(BANKS).filter(b => MC.some(c => c.b === b));
@@ -3291,6 +3313,8 @@ function cmapDraw(sel) {
   h += `<text x="320" y="272" text-anchor="middle" class="m" font-size="12">teal = Notes 1 · purple = Notes 2</text><text x="320" y="290" text-anchor="middle" class="m" font-size="12">coral = Notes 3</text>`;
   $('#cmap').innerHTML = h;
   $$('#cmap .node').forEach(g => g.onclick = () => cmapSelect(g.dataset.k));
+  $('#cChips').innerHTML = NK.map(k => `<button class="chip ${k === sel ? 'on' : ''}" data-k="${k}" style="border-left:5px solid ${UCOL[NODES[k][1]]}">${esc(NODES[k][0])}</button>`).join('');
+  $$('#cChips .chip').forEach(b => b.onclick = () => cmapSelect(b.dataset.k));
 }
 function cmapSelect(k) {
   cmapDraw(k);

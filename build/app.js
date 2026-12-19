@@ -83,6 +83,19 @@ function showTab(id, scroll) {
   if (w) { let h = ''; for (let x = 18; x < 750; x += 9) for (let y = 26; y < 128; y += 9) h += `<circle cx="${x}" cy="${y}" r="2.6" fill="#e3dccb"/>`; w.innerHTML = h; }
 })();
 
+/* ===== phones: keep wide diagrams readable (min width + sideways swipe) ===== */
+$$('figure.fig > svg').forEach(svg => {
+  const vb = (svg.getAttribute('viewBox') || '').split(/\s+/).map(Number);
+  const w = vb[2] || 0;
+  if (w < 480) return;
+  const fig = svg.parentElement;
+  fig.classList.add('wide');
+  fig.style.setProperty('--mw', Math.round(w * 0.8) + 'px');
+  const hint = document.createElement('div');
+  hint.className = 'swipe'; hint.textContent = '↔ swipe the diagram sideways · pinch to zoom';
+  svg.after(hint);
+});
+
 /* ================= LEARN ================= */
 const BANKS = { A: ['Bank A', 'Core mix', 'var(--u3)'], B: ['Bank B', 'Facts & details', 'var(--cog)'], C: ['Bank C', 'Scenarios', 'var(--phy)'], D: ['Bank D', 'Compare & tricky', 'var(--beh)'] };
 const BK = () => Object.keys(BANKS).filter(b => MC.some(c => c.b === b));
@@ -229,6 +242,8 @@ function cmapDraw(sel) {
   h += `<text x="320" y="272" text-anchor="middle" class="m" font-size="12">teal = Notes 1 · purple = Notes 2</text><text x="320" y="290" text-anchor="middle" class="m" font-size="12">coral = Notes 3</text>`;
   $('#cmap').innerHTML = h;
   $$('#cmap .node').forEach(g => g.onclick = () => cmapSelect(g.dataset.k));
+  $('#cChips').innerHTML = NK.map(k => `<button class="chip ${k === sel ? 'on' : ''}" data-k="${k}" style="border-left:5px solid ${UCOL[NODES[k][1]]}">${esc(NODES[k][0])}</button>`).join('');
+  $$('#cChips .chip').forEach(b => b.onclick = () => cmapSelect(b.dataset.k));
 }
 function cmapSelect(k) {
   cmapDraw(k);

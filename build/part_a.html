@@ -150,6 +150,14 @@ summary{cursor:pointer;font-weight:700}
 .score-big{font-family:"Bricolage Grotesque";font-weight:800;font-size:2.4rem;color:var(--pri)}
 .kbd{font-family:ui-monospace,monospace;font-size:.85em;background:var(--bg2);padding:1px 6px;border-radius:6px}
 .mark{background:color-mix(in srgb,var(--gold) 45%,transparent);border-radius:3px;padding:0 2px}
+.swipe{display:none;font-size:.78rem;color:var(--mute);text-align:center;margin-top:6px}
+@media (max-width:700px){
+  figure.fig.wide{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px}
+  figure.fig.wide>svg{min-width:var(--mw)}
+  figure.fig.wide figcaption{position:sticky;left:0;max-width:calc(100vw - 70px)}
+  figure.fig.wide .swipe{display:block;position:sticky;left:0;max-width:calc(100vw - 70px)}
+  .cmapwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
 @media (max-width:600px){
   body{font-size:16px}
   .hsub{display:none}
